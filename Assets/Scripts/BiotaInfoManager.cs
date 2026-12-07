@@ -9,6 +9,7 @@ public class BiotaInfo
     public string key;
     public string namaIndonesia;
     public string namaIlmiah;
+    public string kategori;
     public string deskripsi;
     public string habitat;
     public string faktaMenarik;

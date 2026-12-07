@@ -1,0 +1,39 @@
+{
+  "versi": "Versi 1.0  •  Android",
+  "deskripsi": "Aplikasi edukasi berbasis Augmented Reality (AR) untuk mengenal biota laut, memahami ancamannya, dan belajar menjaga ekosistem laut.",
+  "sdgJudul": "SDG 14  •  Life Below Water",
+  "sdgTeks": "Melestarikan dan memanfaatkan samudra, laut, serta sumber daya kelautan secara berkelanjutan. Mulai dari belajar, lalu lakukan aksi kecil untuk laut.",
+  "ajakan": "Laut menjadi habitat banyak makhluk hidup, sumber pangan dan mata pencaharian, serta membantu mengatur iklim. Namun laut menghadapi ancaman seperti sampah plastik, pencemaran, penangkapan ikan berlebihan, kerusakan habitat, dan perubahan iklim. Kita bisa ikut menjaga laut: kurangi plastik sekali pakai, buang sampah pada tempatnya, jangan membeli produk satwa laut yang dilindungi, pilih hasil laut yang bertanggung jawab, dan dukung kegiatan konservasi.",
+  "caraMenggunakan": [
+    "Tekan Mulai Eksplorasi dan izinkan akses kamera.",
+    "Arahkan kamera ke salah satu kartu marker. Biota dan model 3D muncul di atas marker.",
+    "Baca informasi, putar dan perbesar model 3D, atau tekan Ganti Biota untuk memilih biota lain.",
+    "Uji pengetahuanmu lewat Ocean Quiz."
+  ],
+  "tim": "CODEQUETTE",
+  "anggota": [
+    "Britania Hillary Wenas",
+    "Dewi Christania Lumuko"
+  ],
+  "teknologi": "Unity 6, Vuforia Engine, C#, Blender, Figma",
+  "kreditEksternal": [
+    "Model 3D Lumba-lumba (Dolphin) – Quaternius, Public Domain (CC0). https://poly.pizza/m/3LzFgI3GLO",
+    "Model 3D Hiu karang (ReefShark) – Quaternius, Public Domain (CC0). https://poly.pizza/m/YYsK3gRCBZ",
+    "Gambar Dolphin dan ReefShark dirender dari model di atas."
+  ],
+  "kreditSendiri": [
+    "Model 3D (8): Clownfish, SeaTurtle, Octopus, Starfish, Jellyfish, Stingray, Seahorse, CoralReef (Blender)",
+    "Gambar biota (8): render dari model sendiri",
+    "Marker kartu: desain sendiri (Canva)",
+    "UI/UX: logo, ikon aplikasi, latar, tombol, panel, bingkai pemindaian, chip status, ikon (Figma)",
+    "Teks: data informasi 10 biota, soal kuis, konten Tentang Aplikasi dan SDG 14"
+  ],
+  "kreditPustaka": [
+    "Poppins – Indian Type Foundry, SIL Open Font License 1.1",
+    "Unity Editor 6000.3.28f1 – unity.com",
+    "Vuforia Engine AR 11.4.4 – developer.vuforia.com",
+    "Blender 5.2 – Blender Foundation",
+    "Figma – Figma Inc.",
+    "Canva – Canva Pty Ltd"
+  ]
+}

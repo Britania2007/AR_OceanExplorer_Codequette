@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "no": 1,
+      "pertanyaan": "Hewan laut manakah yang memiliki delapan lengan?",
+      "pilihan": [
+        "Penyu",
+        "Ikan badut",
+        "Lumba-lumba",
+        "Gurita"
+      ],
+      "kunci": "D",
+      "penjelasan": "Gurita memiliki delapan lengan dan tiga jantung."
+    },
+    {
+      "no": 2,
+      "pertanyaan": "Hewan bertempurung yang betinanya naik ke pantai untuk bertelur adalah...",
+      "pilihan": [
+        "Penyu",
+        "Ikan pari",
+        "Ubur-ubur",
+        "Kuda laut"
+      ],
+      "kunci": "A",
+      "penjelasan": "Penyu betina naik ke pantai untuk bertelur."
+    },
+    {
+      "no": 3,
+      "pertanyaan": "Mamalia laut yang bernapas dengan paru-paru dan memakai bunyi klik untuk mencari mangsa adalah...",
+      "pilihan": [
+        "Bintang laut",
+        "Karang",
+        "Lumba-lumba",
+        "Gurita"
+      ],
+      "kunci": "C",
+      "penjelasan": "Lumba-lumba adalah mamalia dan memakai ekolokasi."
+    },
+    {
+      "no": 4,
+      "pertanyaan": "Biota manakah yang hidup berdampingan dengan anemon laut?",
+      "pilihan": [
+        "Hiu karang",
+        "Ikan pari",
+        "Bintang laut",
+        "Ikan badut"
+      ],
+      "kunci": "D",
+      "penjelasan": "Ikan badut berasosiasi dengan anemon laut."
+    },
+    {
+      "no": 5,
+      "pertanyaan": "Hewan bertubuh lunak berbentuk payung dengan tentakel adalah...",
+      "pilihan": [
+        "Kuda laut",
+        "Ubur-ubur",
+        "Penyu",
+        "Hiu karang"
+      ],
+      "kunci": "B",
+      "penjelasan": "Ubur-ubur berbentuk payung dan bertentakel."
+    },
+    {
+      "no": 6,
+      "pertanyaan": "Hewan berkulit duri yang umumnya memiliki lima lengan adalah...",
+      "pilihan": [
+        "Gurita",
+        "Lumba-lumba",
+        "Bintang laut",
+        "Ikan badut"
+      ],
+      "kunci": "C",
+      "penjelasan": "Bintang laut umumnya berlengan lima (ada variasi)."
+    },
+    {
+      "no": 7,
+      "pertanyaan": "Ikan bertulang rawan bertubuh pipih dengan sirip dada lebar disebut...",
+      "pilihan": [
+        "Kuda laut",
+        "Ikan pari",
+        "Ikan badut",
+        "Gurita"
+      ],
+      "kunci": "B",
+      "penjelasan": "Ikan pari bertubuh pipih dan bersirip dada lebar."
+    },
+    {
+      "no": 8,
+      "pertanyaan": "Predator di terumbu karang yang membantu menjaga keseimbangan ekosistem adalah...",
+      "pilihan": [
+        "Hiu karang",
+        "Bintang laut",
+        "Ubur-ubur",
+        "Kuda laut"
+      ],
+      "kunci": "A",
+      "penjelasan": "Hiu karang berperan sebagai predator di terumbu."
+    },
+    {
+      "no": 9,
+      "pertanyaan": "Ciri unik kuda laut jantan adalah...",
+      "pilihan": [
+        "Memiliki delapan lengan",
+        "Membawa telur di kantong pengeraman",
+        "Bernapas dengan paru-paru",
+        "Bertempurung keras"
+      ],
+      "kunci": "B",
+      "penjelasan": "Jantan mengandung telur dalam kantong pengeraman."
+    },
+    {
+      "no": 10,
+      "pertanyaan": "Ekosistem yang dibangun oleh koloni hewan karang dan menjadi rumah banyak biota laut adalah...",
+      "pilihan": [
+        "Padang pasir",
+        "Hutan pinus",
+        "Padang rumput",
+        "Terumbu karang"
+      ],
+      "kunci": "D",
+      "penjelasan": "Terumbu karang menjadi habitat banyak organisme laut."
+    }
+  ]
+}

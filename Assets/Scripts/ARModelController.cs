@@ -48,6 +48,19 @@ public class ARModelController : MonoBehaviour
 
     public string SelectedName { get; private set; } = "";
 
+    /// <summary>Dipanggil setiap kali biota yang dipilih berubah (termasuk dikosongkan).</summary>
+    public event System.Action SelectionChanged;
+
+    /// <summary>Transform model yang sedang dipilih (null kalau belum ada pilihan).</summary>
+    public Transform ActiveModel
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(selectedKey)) return null;
+            return models.TryGetValue(selectedKey, out GameObject go) ? go.transform : null;
+        }
+    }
+
     private void Awake()
     {
         if (marineLifeContainer == null)
@@ -154,6 +167,7 @@ public class ARModelController : MonoBehaviour
         SelectedName = models[key].name;
         Debug.Log("[ARModelController] Biota dipilih: " + SelectedName);
         Refresh();
+        SelectionChanged?.Invoke();
     }
 
     /// <summary>Pilih biota berdasarkan urutan resmi (0 sampai 9).</summary>
@@ -173,6 +187,7 @@ public class ARModelController : MonoBehaviour
         selectedKey = "";
         SelectedName = "";
         Refresh();
+        SelectionChanged?.Invoke();
     }
 
     // ---------- Internal ----------

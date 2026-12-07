@@ -8,30 +8,39 @@ using Vuforia;
 using Image = UnityEngine.UI.Image;
 
 /// <summary>
-/// Mengatur halaman UI (versi 2).
+/// Mengatur semua halaman UI (sesuai desain Figma).
 ///
 /// Alur:
-/// - Mulai di halaman Scanner (bingkai putih + chip "Mencari marker").
-/// - Saat sebuah marker menjadi Active Anchor: bingkai dan chip berubah
-///   menjadi "terdeteksi" sebentar, lalu pindah ke halaman Home.
-/// - Di halaman selain Scanner, saat tracking anchor tidak valid muncul
-///   banner "Marker hilang" (bingkai merah + chip + pesan).
+///  Home -> Scan Marker -> Info Overlay -> (Preview 3D | Informasi Selengkapnya | Ganti Biota)
+///  Home -> Ocean Quiz -> Hasil Kuis
+///  Home -> Tentang Aplikasi (dan Kredit)
 ///
-/// UI memakai Canvas Screen Space - Overlay, jadi TIDAK ikut bergerak
-/// mengikuti marker. Kamera AR tetap terlihat di belakang UI.
+/// Halaman kamera (Scan, Info Overlay, Ganti Biota, Preview 3D) menampilkan
+/// kamera AR di belakang UI. Halaman lain memakai latar penuh.
+/// UI memakai Canvas Screen Space - Overlay, jadi TIDAK ikut bergerak mengikuti marker.
 /// </summary>
 public class UIManager : MonoBehaviour
 {
     [Header("Referensi")]
     [Tooltip("Boleh dikosongkan. Kalau kosong, dicari otomatis di scene.")]
     [SerializeField] private MarkerTrackingManager trackingManager;
+    [SerializeField] private QuizManager quizManager;
 
     [Header("Halaman")]
-    [SerializeField] private GameObject scannerPanel;
     [SerializeField] private GameObject homePanel;
-    [SerializeField] private GameObject biotaSelectionPanel;
-    [SerializeField] private GameObject informationPanel;
+    [SerializeField] private GameObject scanPanel;
+    [SerializeField] private GameObject infoPanel;
+    [SerializeField] private GameObject pickerPanel;
+    [SerializeField] private GameObject previewPanel;
+    [SerializeField] private GameObject detailPanel;
+    [SerializeField] private GameObject aboutPanel;
+    [SerializeField] private GameObject quizPanel;
+    [SerializeField] private GameObject quizResultPanel;
+
+    [Header("Lapisan lain")]
     [SerializeField] private GameObject trackingLostBanner;
+    [Tooltip("Area sentuh untuk memutar model. Aktif di Info Overlay dan Preview 3D.")]
+    [SerializeField] private GameObject modelTouchArea;
 
     [Header("Visual Scanner")]
     [SerializeField] private Image scanFrameImage;
@@ -40,11 +49,11 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Sprite frameFound;
     [SerializeField] private Sprite chipSearching;
     [SerializeField] private Sprite chipFound;
-    [Tooltip("Lama tampilan 'terdeteksi' sebelum pindah ke Home (detik).")]
+    [Tooltip("Lama tampilan 'Marker terdeteksi' sebelum pindah ke Info Overlay (detik).")]
     [SerializeField] private float foundDelaySeconds = 0.8f;
 
-    private enum Page { Scanner, Home, BiotaSelection, Information }
-    private Page currentPage = Page.Scanner;
+    private enum Page { Home, Scan, Info, Picker, Preview, Detail, About, Quiz, QuizResult }
+    private Page page = Page.Home;
     private Coroutine foundRoutine;
 
     private void Start()
@@ -55,85 +64,90 @@ public class UIManager : MonoBehaviour
         if (trackingManager != null)
         {
             trackingManager.AnchorSet += OnAnchorSet;
-            trackingManager.AnchorCleared += OnAnchorCleared;
-            trackingManager.AnchorValidityChanged += OnAnchorValidityChanged;
+            trackingManager.AnchorCleared += OnAnchorStateChanged;
+            trackingManager.AnchorValidityChanged += OnValidityChanged;
         }
         else
         {
             Debug.LogError("[UIManager] MarkerTrackingManager tidak ditemukan.");
         }
 
-        ShowScanner();
+        if (quizManager != null) quizManager.Finished += GoQuizResult;
+
+        GoHome();
     }
 
     private void OnDestroy()
     {
-        if (trackingManager == null) return;
-        trackingManager.AnchorSet -= OnAnchorSet;
-        trackingManager.AnchorCleared -= OnAnchorCleared;
-        trackingManager.AnchorValidityChanged -= OnAnchorValidityChanged;
+        if (trackingManager != null)
+        {
+            trackingManager.AnchorSet -= OnAnchorSet;
+            trackingManager.AnchorCleared -= OnAnchorStateChanged;
+            trackingManager.AnchorValidityChanged -= OnValidityChanged;
+        }
+        if (quizManager != null) quizManager.Finished -= GoQuizResult;
     }
 
     // ---------- Event dari MarkerTrackingManager ----------
 
     private void OnAnchorSet(ObserverBehaviour anchor)
     {
-        if (currentPage == Page.Scanner)
-        {
-            if (foundRoutine == null)
-                foundRoutine = StartCoroutine(FoundThenHome());
-        }
+        if (page == Page.Scan && foundRoutine == null)
+            foundRoutine = StartCoroutine(FoundThenInfo());
         else
-        {
             Apply();
-        }
     }
 
-    private void OnAnchorCleared() { Apply(); }
+    private void OnAnchorStateChanged() { Apply(); }
+    private void OnValidityChanged(bool valid) { Apply(); }
 
-    private void OnAnchorValidityChanged(bool valid) { Apply(); }
-
-    private IEnumerator FoundThenHome()
+    private IEnumerator FoundThenInfo()
     {
-        SetScannerVisual(true);   // bingkai biru + chip "Marker terdeteksi"
+        SetScannerVisual(true);   // bingkai putih + chip "Marker terdeteksi"
         yield return new WaitForSeconds(foundDelaySeconds);
         foundRoutine = null;
-        ShowHome();
+        if (page == Page.Scan) GoInfo();
     }
 
     // ---------- Fungsi publik (dipanggil tombol UI) ----------
 
-    public void ShowScanner()
+    public void GoHome() { SetPage(Page.Home); }
+
+    /// <summary>"Mulai Eksplorasi": buka Scan Marker.</summary>
+    public void GoScan()
     {
-        if (foundRoutine != null)
-        {
-            StopCoroutine(foundRoutine);
-            foundRoutine = null;
-        }
-        currentPage = Page.Scanner;
+        StopFound();
         SetScannerVisual(false);
-        Apply();
+        SetPage(Page.Scan);
+
+        // Kalau marker sudah terdeteksi, langsung lanjut ke Info Overlay
+        if (trackingManager != null && trackingManager.ActiveAnchor != null && trackingManager.IsAnchorValid)
+            foundRoutine = StartCoroutine(FoundThenInfo());
     }
 
-    public void ShowHome()
+    /// <summary>"Kembali ke Scanner": lepas marker sekarang supaya bisa memindai marker lain.</summary>
+    public void BackToScanner()
     {
-        currentPage = Page.Home;
-        Apply();
+        if (trackingManager != null) trackingManager.ReleaseAnchor();
+        GoScan();
     }
 
-    public void ShowBiotaSelection()
+    public void GoInfo() { StopFound(); SetPage(Page.Info); }
+    public void OpenPicker() { SetPage(Page.Picker); }
+    public void ClosePicker() { SetPage(Page.Info); }
+    public void GoPreview() { SetPage(Page.Preview); }
+    public void GoDetail() { SetPage(Page.Detail); }
+    public void GoAbout() { SetPage(Page.About); }
+
+    public void GoQuiz()
     {
-        currentPage = Page.BiotaSelection;
-        Apply();
+        if (quizManager != null) quizManager.StartQuiz();
+        SetPage(Page.Quiz);
     }
 
-    public void ShowInformation()
-    {
-        currentPage = Page.Information;
-        Apply();
-    }
+    public void GoQuizResult() { SetPage(Page.QuizResult); }
 
-    /// <summary>Ganti anchor ke marker lain yang sedang terlihat.</summary>
+    /// <summary>Ganti anchor ke marker lain yang sedang terlihat (belum dipasang ke tombol).</summary>
     public void SwitchAnchor()
     {
         if (trackingManager != null) trackingManager.SwitchAnchor();
@@ -150,6 +164,21 @@ public class UIManager : MonoBehaviour
     }
 
     // ---------- Internal ----------
+
+    private void SetPage(Page p)
+    {
+        page = p;
+        Apply();
+    }
+
+    private void StopFound()
+    {
+        if (foundRoutine != null)
+        {
+            StopCoroutine(foundRoutine);
+            foundRoutine = null;
+        }
+    }
 
     private void SetScannerVisual(bool found)
     {
@@ -171,18 +200,22 @@ public class UIManager : MonoBehaviour
 
     private void Apply()
     {
-        SetActive(scannerPanel, currentPage == Page.Scanner);
-        SetActive(homePanel, currentPage == Page.Home);
-        SetActive(biotaSelectionPanel, currentPage == Page.BiotaSelection);
-        SetActive(informationPanel, currentPage == Page.Information);
+        SetActive(homePanel, page == Page.Home);
+        SetActive(scanPanel, page == Page.Scan);
+        SetActive(infoPanel, page == Page.Info || page == Page.Picker);   // lembar tetap terlihat di bawah pilihan biota
+        SetActive(pickerPanel, page == Page.Picker);
+        SetActive(previewPanel, page == Page.Preview);
+        SetActive(detailPanel, page == Page.Detail);
+        SetActive(aboutPanel, page == Page.About);
+        SetActive(quizPanel, page == Page.Quiz);
+        SetActive(quizResultPanel, page == Page.QuizResult);
 
-        // Banner "marker hilang" tidak tampil di Scanner dan di halaman Informasi
-        // (halaman Informasi menutup kamera, jadi bannernya tidak berguna di sana)
-        bool lost = currentPage != Page.Scanner
-                    && currentPage != Page.Information
-                    && trackingManager != null
-                    && !trackingManager.IsAnchorValid;
+        // Banner "Marker hilang" hanya di halaman kamera yang menampilkan model
+        bool cameraWithModel = page == Page.Info || page == Page.Picker || page == Page.Preview;
+        bool lost = cameraWithModel && trackingManager != null && !trackingManager.IsAnchorValid;
         SetActive(trackingLostBanner, lost);
+
+        SetActive(modelTouchArea, page == Page.Info || page == Page.Preview);
     }
 
     private static void SetActive(GameObject go, bool active)

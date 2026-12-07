@@ -10,7 +10,8 @@
       "ancaman": "Kerusakan terumbu karang dan pemutihan anemon, serta penangkapan untuk perdagangan akuarium.",
       "caraMelindungi": "Hindari membeli ikan hias hasil tangkapan liar dan jaga terumbu karang.",
       "statusIUCN": "Risiko Rendah (LC)",
-      "sumber": "https://www.fishbase.se/summary/6509 ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/amphiprion-ocellaris"
+      "sumber": "https://www.fishbase.se/summary/6509 ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/amphiprion-ocellaris",
+      "kategori": "Ikan tropis"
     },
     {
       "key": "SeaTurtle",
@@ -22,7 +23,8 @@
       "ancaman": "Sampah plastik, terjerat alat tangkap, perburuan telur, dan hilangnya pantai peneluran.",
       "caraMelindungi": "Kurangi plastik sekali pakai, jaga kebersihan pantai, jangan mengambil telur atau membeli produk penyu.",
       "statusIUCN": "Risiko Rendah (LC)",
-      "sumber": "https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list ; https://www.oceanicsociety.org/news-and-announcements/green-sea-turtle-status-improvement-2025/"
+      "sumber": "https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list ; https://www.oceanicsociety.org/news-and-announcements/green-sea-turtle-status-improvement-2025/",
+      "kategori": "Reptil laut"
     },
     {
       "key": "Dolphin",
@@ -34,7 +36,8 @@
       "ancaman": "Terjerat alat tangkap, pencemaran laut, dan kebisingan kapal.",
       "caraMelindungi": "Dukung perikanan yang bertanggung jawab dan wisata satwa yang etis.",
       "statusIUCN": "Risiko Rendah (LC)",
-      "sumber": "https://pacific-cetaceans.cms.int/fr/taxonomy/term/5578 ; https://www.cms.int/fr/taxonomy/term/5578"
+      "sumber": "https://pacific-cetaceans.cms.int/fr/taxonomy/term/5578 ; https://www.cms.int/fr/taxonomy/term/5578",
+      "kategori": "Mamalia laut"
     },
     {
       "key": "Octopus",
@@ -46,11 +49,12 @@
       "ancaman": "Penangkapan berlebihan dan kerusakan habitat.",
       "caraMelindungi": "Jaga ekosistem terumbu dan pilih hasil laut secara bertanggung jawab.",
       "statusIUCN": "Risiko Rendah (LC)",
-      "sumber": "https://www.sealifebase.se/summary/speciessummary.php?id=58190 ; https://www.mcsuk.org/ocean-learning/wildlife-a-z/common-octopus/"
+      "sumber": "https://www.sealifebase.se/summary/speciessummary.php?id=58190 ; https://www.mcsuk.org/ocean-learning/wildlife-a-z/common-octopus/",
+      "kategori": "Moluska"
     },
     {
       "key": "Starfish",
-      "namaIndonesia": "Bintang laut biru",
+      "namaIndonesia": "Bintang laut",
       "namaIlmiah": "Linckia laevigata",
       "deskripsi": "Hewan berkulit duri (Echinodermata) dengan lima lengan, bergerak perlahan di dasar laut dengan kaki tabung.",
       "habitat": "Terumbu karang dangkal dan dasar berpasir di Indo-Pasifik.",
@@ -58,11 +62,12 @@
       "ancaman": "Perubahan lingkungan, gangguan habitat, dan pengambilan untuk suvenir.",
       "caraMelindungi": "Jangan mengambil biota dari alam atau merusak habitat.",
       "statusIUCN": "Belum Dievaluasi (NE)",
-      "sumber": "https://www.sealifebase.se/summary/86699 ; https://mabida.upmin.edu.ph/explore/details/373"
+      "sumber": "https://www.sealifebase.se/summary/86699 ; https://mabida.upmin.edu.ph/explore/details/373",
+      "kategori": "Echinodermata"
     },
     {
       "key": "Jellyfish",
-      "namaIndonesia": "Ubur-ubur bulan",
+      "namaIndonesia": "Ubur-ubur",
       "namaIlmiah": "Aurelia aurita",
       "deskripsi": "Hewan bertubuh lunak seperti payung dengan tentakel pendek, bergerak dengan denyutan tubuhnya.",
       "habitat": "Perairan pesisir hangat dan beriklim sedang di berbagai belahan dunia.",
@@ -70,7 +75,8 @@
       "ancaman": "Pencemaran dan perubahan kondisi laut; dampaknya berbeda tiap spesies dan wilayah.",
       "caraMelindungi": "Jaga kualitas air dan jangan membuang sampah ke laut.",
       "statusIUCN": "Belum Dievaluasi (NE)",
-      "sumber": "https://sealifebase.se/summary/SpeciesSummary.php?id=44404 ; https://animaldiversity.org/accounts/Aurelia_aurita"
+      "sumber": "https://sealifebase.se/summary/SpeciesSummary.php?id=44404 ; https://animaldiversity.org/accounts/Aurelia_aurita",
+      "kategori": "Cnidaria"
     },
     {
       "key": "Stingray",
@@ -82,7 +88,8 @@
       "ancaman": "Tangkapan sampingan, penangkapan, dan kerusakan habitat.",
       "caraMelindungi": "Dukung praktik perikanan yang mengurangi tangkapan sampingan.",
       "statusIUCN": "Risiko Rendah (LC)",
-      "sumber": "https://fish.gov.au/docs/SharkReport/2023_FRDC_Taeniura_lymma_Final.pdf ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray"
+      "sumber": "https://fish.gov.au/docs/SharkReport/2023_FRDC_Taeniura_lymma_Final.pdf ; https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bluespotted-ribbontail-ray",
+      "kategori": "Ikan pari"
     },
     {
       "key": "ReefShark",
@@ -94,7 +101,8 @@
       "ancaman": "Penangkapan berlebihan, perdagangan produk hiu, dan rusaknya terumbu karang.",
       "caraMelindungi": "Dukung kawasan konservasi dan produk perikanan yang bertanggung jawab.",
       "statusIUCN": "Rentan (VU)",
-      "sumber": "https://www.fishbase.se/summary/877 ; https://fish.gov.au/docs/SharkReport/2023_FRDC_Carcharhinus_melanopterus_final.pdf"
+      "sumber": "https://www.fishbase.se/summary/877 ; https://fish.gov.au/docs/SharkReport/2023_FRDC_Carcharhinus_melanopterus_final.pdf",
+      "kategori": "Hiu"
     },
     {
       "key": "Seahorse",
@@ -106,7 +114,8 @@
       "ancaman": "Perdagangan, tangkapan sampingan, dan hilangnya padang lamun.",
       "caraMelindungi": "Jaga padang lamun dan jangan membeli kuda laut kering.",
       "statusIUCN": "Rentan (VU)",
-      "sumber": "https://iucn-seahorse.org/most-vulnerable ; https://costarica.inaturalist.org/projects/iseahorse/assessments/464-hippocampus-kuda"
+      "sumber": "https://iucn-seahorse.org/most-vulnerable ; https://costarica.inaturalist.org/projects/iseahorse/assessments/464-hippocampus-kuda",
+      "kategori": "Ikan laut"
     },
     {
       "key": "CoralReef",
@@ -118,7 +127,8 @@
       "ancaman": "Kenaikan suhu laut (pemutihan karang), polusi, dan penangkapan ikan yang merusak.",
       "caraMelindungi": "Kurangi emisi, jangan menginjak atau mengambil karang, jangan membuang sampah ke laut.",
       "statusIUCN": "Dinilai per spesies; 44% karang pembentuk terumbu terancam punah",
-      "sumber": "https://www.iucn.org/press-release/202610/nearly-half-reef-building-coral-species-face-elevated-relative-risk-extinction"
+      "sumber": "https://www.iucn.org/press-release/202610/nearly-half-reef-building-coral-species-face-elevated-relative-risk-extinction",
+      "kategori": "Ekosistem"
     }
   ]
 }

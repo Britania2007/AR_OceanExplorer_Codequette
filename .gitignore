@@ -1,13 +1,23 @@
 
+# Unity generated files
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
-[Bb]uild/
-[Bb]uilds/
 [Ll]ogs/
-[Uu]serSettings/
+[Uu]ser[Ss]ettings/
 
+# Build output
+/Build/
+/Builds/
+
+# Build files
+*.apk
+*.aab
+*.obb
+
+# IDE generated files
 .vs/
-.idea/
-.gradle/
-ExportedObj/
+*.csproj
+*.sln
+*.user
+*.suo

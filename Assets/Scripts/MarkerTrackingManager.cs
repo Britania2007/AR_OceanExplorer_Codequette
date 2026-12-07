@@ -39,6 +39,7 @@ public class MarkerTrackingManager : MonoBehaviour
         new Dictionary<ObserverBehaviour, bool>();
 
     private bool countingLost;
+    private ObserverBehaviour ignoredMarker;   // marker yang diabaikan sampai hilang dari kamera
     private float lostTimer;
 
     private void Start()
@@ -79,10 +80,13 @@ public class MarkerTrackingManager : MonoBehaviour
         bool valid = IsValidStatus(status);
         markerValid[observer] = valid;
 
+        // Marker yang diabaikan sudah hilang dari kamera: boleh jadi anchor lagi
+        if (observer == ignoredMarker && !valid) ignoredMarker = null;
+
         // Belum ada anchor, marker ini valid -> jadikan anchor
         if (ActiveAnchor == null)
         {
-            if (valid) SetAnchor(observer);
+            if (valid && observer != ignoredMarker) SetAnchor(observer);
             return;
         }
 
@@ -142,7 +146,7 @@ public class MarkerTrackingManager : MonoBehaviour
         AnchorCleared?.Invoke();
 
         // Kalau ada marker lain yang sedang valid, pakai sebagai anchor baru
-        ObserverBehaviour next = FindOtherValidMarker(null);
+        ObserverBehaviour next = FindOtherValidMarker(ignoredMarker);
         if (next != null) SetAnchor(next);
     }
 
@@ -159,6 +163,17 @@ public class MarkerTrackingManager : MonoBehaviour
             return;
         }
         SetAnchor(other);
+    }
+
+    /// <summary>
+    /// Melepas anchor sekarang dan mengabaikan marker itu sampai ia hilang dari kamera.
+    /// Dipakai tombol "Kembali ke Scanner" supaya pengguna bisa memindai marker lain.
+    /// </summary>
+    public void ReleaseAnchor()
+    {
+        if (ActiveAnchor == null) return;
+        ignoredMarker = ActiveAnchor;
+        ClearAnchor();
     }
 
     private ObserverBehaviour FindOtherValidMarker(ObserverBehaviour exclude)
